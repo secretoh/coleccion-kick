@@ -1,0 +1,227 @@
+:root {
+  --fondo: #12061d; --fondo2: #1d0b2e; --tarjeta: #241038; --borde: #4b2470; --texto: #f3e9ff; --suave: #b9a3cf;
+  --oro: #ffd75a; --acento: #b46cff;
+  --holo: #5ff0ff; --v-oro: #ffd040; --galaxia: #c070ff; --normal: #e8dcc0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; color: var(--texto); font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(ellipse at top, #3a1260 0%, var(--fondo) 55%) fixed, var(--fondo);
+  min-height: 100vh;
+}
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.cabecera {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+  padding: 20px clamp(16px, 4vw, 48px); border-bottom: 2px solid var(--borde); background: #1a0829cc; position: sticky; top: 0; z-index: 5;
+  backdrop-filter: blur(6px);
+}
+.marca { display: flex; align-items: center; gap: 14px; }
+.ojo { font-size: 44px; color: var(--oro); text-shadow: 0 0 12px #ffb84a88; line-height: 1; }
+h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: .5px; }
+.sub { margin: 0; color: var(--suave); font-size: 14px; }
+.buscar { display: flex; gap: 8px; }
+.buscar input { width: min(300px, 60vw); padding: 10px 14px; border-radius: 8px; border: 2px solid var(--borde); background: var(--fondo2); color: var(--texto); font-size: 16px; }
+.buscar input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+button { cursor: pointer; font: inherit; }
+.buscar button, .botones button {
+  padding: 10px 16px; border-radius: 8px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); font-weight: 600;
+}
+.buscar button { background: var(--acento); border-color: var(--acento); color: #1a0629; }
+main { padding: 24px clamp(16px, 4vw, 48px) 48px; max-width: 1400px; margin: 0 auto; }
+.tarjeta { background: var(--tarjeta); border: 2px solid var(--borde); border-radius: 14px; padding: 20px 24px; }
+h2 { margin: 0 0 12px; font-size: 20px; }
+.nota { color: var(--suave); margin: 0; }
+code { background: #00000055; padding: 1px 6px; border-radius: 4px; color: var(--oro); }
+.inicio { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 800px) { .inicio { grid-template-columns: 1fr; } }
+.ranking a {
+  display: grid; grid-template-columns: 32px 60px minmax(0, 1fr) auto; gap: 12px; align-items: center;   /* 60: lugar para las alas del marco de oro */
+  padding: 8px 10px; border-radius: 8px; color: var(--texto); text-decoration: none;
+}
+.ranking { list-style: none; margin: 0; padding: 0; }
+.ranking a:hover { background: #ffffff10; }
+.ranking .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.ranking .num { font-variant-numeric: tabular-nums; color: var(--suave); }
+.ranking .mini { display: block; height: 4px; border-radius: 2px; background: #ffffff18; margin-top: 4px; overflow: hidden; }
+.ranking .mini i { display: block; height: 100%; background: linear-gradient(90deg, var(--acento), var(--oro)); }
+.v-monochrome { color: #b8b8b8; } .v-holo { color: var(--holo); } .v-oro { color: var(--v-oro); } .v-galaxia { color: var(--galaxia); }
+.v-diamante { background: linear-gradient(90deg, #ff7a7a, #ffe07a, #7affa0, #7ad8ff, #c77aff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.perfil { display: grid; grid-template-columns: minmax(0, auto) minmax(200px, 1fr) minmax(0, auto); gap: 24px; align-items: center; }   /* el nombre (con su marco) y el nivel toman lo que necesitan; la barra, el resto */
+@media (max-width: 900px) { .perfil { grid-template-columns: 1fr; } }
+#nombre { font-size: 26px; margin: 0; }
+.barra { height: 14px; border-radius: 7px; background: #00000055; border: 1px solid var(--borde); overflow: hidden; }
+.barra div { height: 100%; width: 0; background: linear-gradient(90deg, var(--acento), var(--oro)); transition: width .6s; }
+#porcentaje { margin: 6px 0 0; color: var(--suave); font-variant-numeric: tabular-nums; }
+.versiones { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.versiones li { padding: 6px 10px; border-radius: 8px; background: #00000040; text-align: center; min-width: 74px; }
+.versiones b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.versiones span { font-size: 12px; color: var(--suave); }
+.filtros { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 14px; }
+.botones { display: flex; gap: 6px; flex-wrap: wrap; }
+.botones button.activo { background: var(--acento); border-color: var(--acento); color: #1a0629; }
+.volver { color: var(--suave); }
+/* lupa, orden y armado de deck */
+.herramientas { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; }
+.lupa { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; max-width: 420px; padding: 0 12px; border-radius: 8px; border: 2px solid var(--borde); background: var(--fondo2); }
+.lupa:focus-within { outline: 3px solid var(--oro); outline-offset: 2px; }
+.lupa input { flex: 1; min-width: 0; padding: 10px 0; border: 0; background: none; color: var(--texto); font-size: 16px; outline: none; }
+.orden { display: flex; align-items: center; gap: 8px; color: var(--suave); font-size: 14px; }
+.orden select { padding: 9px 10px; border-radius: 8px; border: 2px solid var(--borde); background: var(--fondo2); color: var(--texto); font: inherit; }
+.boton-deck, .barra-deck button { padding: 10px 16px; border-radius: 8px; border: 2px solid var(--borde); background: var(--tarjeta); color: var(--texto); font-weight: 600; }
+.boton-deck { margin-left: auto; border-color: var(--oro); color: var(--oro); }
+.barra-deck button.principal { background: var(--oro); border-color: var(--oro); color: #2a0a3d; }
+.barra-deck button:disabled { opacity: .5; cursor: default; }
+.burbuja { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 10px; background: #ff4d7d; color: #fff; font-size: 12px; line-height: 20px; }
+.nota-lista { margin: -4px 0 12px; }
+.carta .nuevo { position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 1px 8px; border-radius: 4px;
+  background: #ff4d7d; color: #fff; box-shadow: 0 0 10px #ff4d7daa; }
+.carta .en-deck { position: absolute; top: 30px; left: 6px; font-size: 11px; background: #000a; color: var(--oro); padding: 1px 5px; border-radius: 4px; }
+.carta.elegida img { outline: 4px solid var(--oro); outline-offset: -2px; box-shadow: 0 0 18px #ffd75a88; }
+.carta .pos-deck { position: absolute; top: 6px; right: 6px; min-width: 24px; font-size: 13px; font-weight: 800; background: var(--oro); color: #2a0a3d; padding: 0 7px; border-radius: 12px; }
+.carta .estrellas-carta { position: absolute; top: 30px; left: 6px; font-size: 12px; font-weight: 700; background: #000a; color: var(--oro); padding: 1px 5px; border-radius: 4px; }
+.modo-deck .carta:not(.elegida) img { opacity: .75; }
+.modo-deck .carta:not(.elegida):hover img { opacity: 1; }
+.modo-deck .carta.no-entra img, .modo-deck .carta.no-entra:hover img { opacity: .28; filter: grayscale(.85); }
+.modo-deck .carta.no-entra { cursor: not-allowed; }
+.duelista { margin-top: 14px; display: grid; gap: 6px; }
+.duelista-cab { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.duelista-cab b { font-size: 18px; }
+.nivel-insignia { background: var(--oro); color: #2a0a3d; font-weight: 800; padding: 1px 10px; border-radius: 12px; }
+.barra-xp { height: 8px; }
+.barra-xp div { background: linear-gradient(90deg, #6ad1ff, #b28dff); }
+.duelista p { margin: 0; }
+.barra-deck { position: sticky; bottom: 0; z-index: 4; margin-top: 18px; padding: 14px 18px; border-radius: 14px 14px 0 0; border: 2px solid var(--oro); border-bottom: 0;
+  background: #241038f2; backdrop-filter: blur(6px); display: grid; gap: 10px; }
+.deck-titulo { display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.deck-elegidas { display: flex; gap: 6px; flex-wrap: wrap; min-height: 30px; }
+.deck-elegidas button { padding: 3px 10px; font-weight: 500; font-size: 14px; }
+.deck-acciones { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.deck-acciones code { flex: 1 1 240px; padding: 9px 12px; font-size: 15px; user-select: all; overflow-wrap: anywhere; }
+@media (max-width: 600px) {          /* en el celular la barra ocupa poco: las elegidas en una fila que se desliza */
+  .barra-deck { padding: 10px 12px; gap: 8px; }
+  .deck-titulo .nota { display: none; }
+  .deck-elegidas { flex-wrap: nowrap; overflow-x: auto; min-height: 0; padding-bottom: 2px; }
+  .deck-elegidas button { flex: none; }
+  .deck-acciones code { flex-basis: 100%; font-size: 14px; padding: 6px 10px; }
+  .deck-acciones button { flex: 1; padding: 8px 6px; }
+  .boton-deck { margin-left: 0; }
+}
+.cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.carta {
+  position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; text-align: center;
+  border-radius: 10px; transition: transform .15s;
+}
+.carta:hover { transform: translateY(-4px); }
+.carta img { width: 100%; aspect-ratio: 222 / 322; display: block; border-radius: 8px; image-rendering: pixelated; background: #00000040; }
+/* carta que falta: un signo de interrogación grande en vez de la imagen */
+.carta .incognita { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 222 / 322; border-radius: 8px;
+  background: repeating-linear-gradient(45deg, #ffffff08 0 10px, transparent 10px 20px), #00000059; border: 2px dashed #ffffff26;
+  font: 700 clamp(56px, 9vw, 96px)/1 "Segoe UI", system-ui, sans-serif; color: #ffffff38; }
+.carta .num { position: absolute; top: 6px; left: 6px; font-size: 11px; background: #000a; padding: 1px 6px; border-radius: 4px; }
+.carta .cant { position: absolute; top: 6px; right: 6px; font-size: 12px; font-weight: 700; background: var(--oro); color: #2a0a3d; padding: 0 7px; border-radius: 10px; }
+.carta .pie { display: block; font-size: 13px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.carta.falta .pie { color: var(--suave); }
+.carta .chips { display: flex; justify-content: center; gap: 3px; margin-top: 3px; min-height: 8px; }
+.chip { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chip.color { background: var(--normal); } .chip.holo { background: var(--holo); } .chip.oro { background: var(--v-oro); }
+.chip.galaxia { background: var(--galaxia); } .chip.monochrome { background: #8a8a8a; } .chip.diamante { background: conic-gradient(#ff7a7a, #ffe07a, #7affa0, #7ad8ff, #c77aff, #ff7a7a); }
+.modal { position: fixed; inset: 0; background: #08020fd9; display: grid; place-items: center; z-index: 20; padding: 16px; }
+.modal[hidden] { display: none; }
+.modal-caja { position: relative; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 340px); gap: 24px; background: var(--tarjeta);
+  border: 2px solid var(--borde); border-radius: 14px; padding: 24px; max-height: 92vh; overflow: auto; }
+@media (max-width: 700px) { .modal-caja { grid-template-columns: 1fr; } }
+.modal-caja img { width: 100%; image-rendering: pixelated; border-radius: 10px; }
+.cerrar { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: var(--suave); font-size: 22px; }
+#m-nombre { margin: 0 0 4px; font-size: 22px; }
+.m-versiones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.m-versiones button { padding: 6px 10px; border-radius: 8px; border: 2px solid var(--borde); background: #00000040; color: var(--texto); }
+.m-versiones button[aria-pressed="true"] { border-color: var(--oro); }
+.m-versiones button:disabled { opacity: .35; cursor: default; }
+footer { text-align: center; color: var(--suave); font-size: 13px; padding: 0 0 24px; }
+
+/* ---------- leaderboard, logros y perfil ---------- */
+.menu { display: flex; gap: 14px; margin-top: 2px; }
+.menu a { color: var(--suave); text-decoration: none; font-weight: 600; font-size: 15px; padding: 2px 0; border-bottom: 2px solid transparent; }
+.menu a:hover { color: var(--texto); }
+.menu a[aria-current="page"] { color: var(--oro); border-bottom-color: var(--oro); }
+.columna { display: flex; flex-direction: column; gap: 20px; }
+.estrella { width: 1.05em; height: 1.05em; vertical-align: -0.15em; }
+.con-estrella { margin-top: 18px; }
+.dorado { color: var(--oro); }
+.pestanas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.pestanas button { padding: 7px 14px; border-radius: 999px; border: 2px solid var(--borde); background: #00000040; color: var(--suave); font-weight: 600; }
+.pestanas button[aria-selected="true"] { background: var(--acento); border-color: var(--acento); color: #1a0629; }
+.pestanas.sub { margin: 20px 0 0; }
+.tabla-nota { font-size: 14px; margin-bottom: 10px; }
+.premio { border: 2px solid var(--oro); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px;
+  background: linear-gradient(135deg, #ffd75a22, #b46cff22); }
+.premio-titulo { margin: 0 0 4px; font-weight: 700; font-size: 17px; color: var(--oro); }
+.boton { display: inline-block; margin-top: 10px; padding: 7px 14px; border-radius: 8px; background: #5865f2; color: #fff; font-weight: 600; text-decoration: none; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center;
+  background: hsl(var(--tono, 270) 45% 32%); color: #fff; font-weight: 700; font-size: 18px; border: 2px solid #ffffff22; flex: none; }
+.avatar.grande { width: 72px; height: 72px; font-size: 30px; border-width: 3px; }
+.ranking .pos { font-weight: 700; color: var(--suave); text-align: center; font-variant-numeric: tabular-nums; }
+.ranking .quien-fila { min-width: 0; }
+.ranking .sub { display: block; font-size: 13px; color: var(--suave); }
+.etiqueta { font-size: 11px; color: var(--suave); border: 1px solid var(--borde); border-radius: 6px; padding: 0 6px; margin-left: 4px; white-space: nowrap; }
+.fila.medalla-1 .pos { color: var(--oro); } .fila.medalla-1 .avatar { border-color: var(--oro); }
+.fila.medalla-2 .pos { color: #d6dde9; } .fila.medalla-2 .avatar { border-color: #d6dde9; }
+.fila.medalla-3 .pos { color: #e09a5a; } .fila.medalla-3 .avatar { border-color: #e09a5a; }
+.fila.medalla-1 a { background: #ffd75a14; }
+.mes-ganadores + .mes-ganadores { margin-top: 14px; }
+.mes-ganadores h3 { margin: 0 0 6px; font-size: 16px; color: var(--suave); }
+.ranking.compacto a { padding: 5px 8px; }
+.ranking.compacto .avatar { width: 32px; height: 32px; font-size: 15px; }
+.ranking.compacto a { grid-template-columns: 24px 48px minmax(0, 1fr) auto; }
+.ranking a > :nth-child(2) { justify-self: center; }   /* la foto, centrada en su columna */
+.ranking .lu-m { margin-inline: 0; }                    /* los adornos de los lados usan el espacio de la columna */
+/* logros */
+.grupo-logros { margin-top: 22px; }
+.grupo-logros h3 { margin: 0 0 10px; font-size: 18px; }
+.logros { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.logro { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--tarjeta); border: 2px solid var(--borde); }
+.logro .trofeo { font-size: 30px; line-height: 1; }
+.logro b { display: block; }
+.logro p { margin: 2px 0 6px; font-size: 14px; color: var(--suave); }
+.logro small { display: block; font-size: 12px; color: var(--suave); }
+.logro .fecha { color: var(--oro); }
+.logro .titulo-premio { color: var(--acento); }
+.logro.nivel-bronce { border-color: #8a5a32; } .logro.nivel-plata { border-color: #8d97a8; }
+.logro.nivel-oro { border-color: #b8902a; } .logro.nivel-platino { border-color: #7fd6ec; background: linear-gradient(135deg, #7fd6ec1c, var(--tarjeta)); }
+.logro.falta { opacity: .45; border-style: dashed; }
+.logro.falta .trofeo { filter: grayscale(1); }
+.logro.tiene { box-shadow: 0 0 0 1px #ffffff14, 0 4px 18px #00000055; }
+.resumen-logros { margin-top: 16px; }
+/* perfil */
+.quien { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.quien > div { min-width: 0; }              /* el nombre y el título se ajustan a su columna (las alas ocupan lugar) */
+#nombre { overflow-wrap: anywhere; }
+.cifras b { color: var(--oro); }
+.rarezas-cuenta { margin-top: 14px; }
+.tarjeta p a, .logro a { color: var(--acento); }
+.avatar-caja { display: inline-flex; flex: none; }
+
+/* ---------- tienda de lucimiento ---------- */
+.marco { --lado: 40px; display: inline-flex; padding: 3px; border-radius: 50%; background: var(--marco); box-shadow: 0 0 8px var(--brillo); flex: none; }
+.marco.grande { --lado: 76px; padding: 5px; }
+.ranking.compacto .marco { --lado: 32px; }
+.marco > .avatar { width: 34px; height: 34px; border: 0; }
+.marco.grande > .avatar { width: 66px; height: 66px; }
+.ranking.compacto .marco > .avatar { width: 26px; height: 26px; }
+.titulo-u { display: block; font-size: 11.5px; margin-top: 2px; max-width: 100%; }
+#titulo-usuario { font-size: 13px; margin: 2px 0 0; }
+.objeto { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--tarjeta); border: 2px solid var(--borde); }
+.objeto.exclusivo { border-color: #7fd6ec; background: linear-gradient(135deg, #7fd6ec14, var(--tarjeta)); }
+.objeto .vista { min-width: 96px; display: flex; justify-content: center; }
+.tienda .objeto { flex-direction: column; align-items: stretch; gap: 8px; }   /* en la tienda, la muestra arriba (las cintas y las alas necesitan ancho) y los datos abajo */
+.tienda .objeto .vista { min-height: 64px; align-items: center; padding: 2px 0 8px; border-bottom: 1px solid var(--borde); }
+.tienda .muestra b { font-size: 19px; }
+.objeto p { margin: 2px 0 6px; font-size: 14px; color: var(--suave); }
+.muestra { display: block; text-align: center; }
+.fila .marco ~ .quien-fila, .fila .avatar ~ .quien-fila { min-width: 0; }
+.objeto code { white-space: nowrap; font-size: 13px; }
+.objeto > div:last-child { min-width: 0; }
+
+/* ícono del atributo (album/atributos/*.svg) junto a su nombre */
+.icono-atributo, .modal-caja img.icono-atributo { width: 1.35em; height: 1.35em; vertical-align: -0.35em; margin-right: 3px; border-radius: 0; image-rendering: auto; }
