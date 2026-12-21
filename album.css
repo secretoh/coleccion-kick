@@ -6,8 +6,8 @@
 }
 /* la página del juego de Kick, en verde (servidor/tema.js le pone data-tema); los colores de las rarezas no cambian */
 [data-tema="kick"] {
-  --fondo: #031006; --fondo2: #071d0c; --tarjeta: #0b2611; --borde: #1d5c29; --texto: #ecffe8; --suave: #a2c9a4; --acento: #53fc18;
-  --brillo: #0d5220; --cabecera: #051a0acc; --barra: #0b2611f2; --velo: #010a03d9; --tinta: #042106; --tinta-oro: #0c2c08; --acento2: #53fc18; --acento-suave: #53fc1822;
+  --fondo: #04190b; --fondo2: #0a2f16; --tarjeta: #0d3d1d; --borde: #2a9145; --texto: #f0ffea; --suave: #b6e0b0; --acento: #53fc18;
+  --brillo: #17a040; --cabecera: #06270fcc; --barra: #0d3d1df2; --velo: #021007d9; --tinta: #042106; --tinta-oro: #0c2c08; --acento2: #b4ff3a; --acento-suave: #53fc1822;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
